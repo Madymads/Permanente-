@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permanente</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+}
+
+.widget {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+    background: #FFEEF5;
+    border-radius: 28px;
+    padding: 18px;
+    color: #B4698F;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 25px;
+    margin: 0;
+    font-weight: 800;
+    color: #B4698F;
+}
+
+.subtitle {
+    font-size: 11px;
+    margin-top: 5px;
+    letter-spacing: .5px;
+}
+
+.status {
+    background: #FFD7E7;
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-heart {
+    font-size: 18px;
+}
+
+.evaluations {
+    background: #FFD7E7;
+    border-radius: 19px;
+    padding: 12px;
+}
+
+.evaluation {
+    background: #FFEEF5;
+    border-radius: 13px;
+    padding: 11px;
+    margin-bottom: 9px;
+}
+
+.evaluation:last-child {
+    margin-bottom: 0;
+}
+
+.name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+}
+
+.name-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #F0B7CF;
+    padding: 4px 2px;
+    color: #B4698F;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    outline: none;
+}
+
+.name-input:focus {
+    border-color: #FFBFD4;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #B4698F;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 3px 5px;
+}
+
+.fields {
+    display: flex;
+    gap: 9px;
+}
+
+.field {
+    flex: 1;
+    min-width: 0;
+}
+
+.field label {
+    display: block;
+    font-size: 8px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: #B4698F;
+}
+
+.field input {
+    width: 100%;
+    height: 36px;
+    background: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 7px 9px;
+    color: #777777;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: #FFBFD4;
+}
+
+.add-btn {
+    width: 100%;
+    margin-top: 11px;
+    background: #FFD7E7;
+    color: #B4698F;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.add-btn:active {
+    transform: scale(.98);
+}
+
+.result {
+    margin-top: 15px;
+    background: #FFCBE2;
+    border-radius: 19px;
+    padding: 17px 12px;
+    text-align: center;
+}
+
+.result-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .6px;
+}
+
+.heart {
+    font-size: 30px;
+    color: #B4698F;
+    margin: 5px 0;
+    line-height: 1.2;
+}
+
+.score {
+    font-size: 25px;
+    font-weight: 800;
+    color: #B4698F;
+    min-height: 0;
+}
+
+.greeting {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+@media (max-width: 340px) {
+    .widget {
+        padding: 13px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="widget">
+
+    <header class="header">
+        <div>
+            <h1>Pᴇʀᴍᴀɴᴇɴᴛᴇ</h1>
+            <div class="subtitle">· · ────── ꒰♡꒱ ────── · ·</div>
+        </div>
+
+        <div class="status">EN CURSO</div>
+    </header>
+
+    <div class="section-title">
+        <span>MIS EVALUACIONES</span>
+        <span class="section-heart">♡</span>
+    </div>
+
+    <div class="evaluations" id="evaluations"></div>
+
+    <button class="add-btn" onclick="addEvaluation()">
+        ＋ AGREGAR EVALUACIÓN
+    </button>
+
+    <div class="result">
+        <div class="result-label">NOTA PERMANENTE</div>
+        <div class="heart">♡</div>
+        <div class="score" id="score"></div>
+        <div class="greeting">(｡· ⩊ ·｡) ? こんにちは！</div>
+    </div>
+
+</div>
+
+<script>
+let evaluations = [
+    { name: "Evaluación 1", weight: "20", grade: "" },
+    { name: "Evaluación 2", weight: "20", grade: "" },
+    { name: "Evaluación 3", weight: "30", grade: "" },
+    { name: "Evaluación 4", weight: "30", grade: "" }
+];
+
+function render() {
+    const container = document.getElementById("evaluations");
+    container.innerHTML = "";
+
+    evaluations.forEach((evaluation, index) => {
+        const card = document.createElement("div");
+        card.className = "evaluation";
+
+        const nameRow = document.createElement("div");
+        nameRow.className = "name-row";
+
+        const name = document.createElement("input");
+        name.className = "name-input";
+        name.type = "text";
+        name.placeholder = "Nombre de evaluación";
+        name.value = evaluation.name;
+
+        name.addEventListener("input", () => {
+            evaluations[index].name = name.value;
+        });
+
+        const remove = document.createElement("button");
+        remove.className = "delete-btn";
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.title = "Eliminar evaluación";
+
+        remove.addEventListener("click", () => {
+            evaluations.splice(index, 1);
+            render();
+        });
+
+        nameRow.append(name, remove);
+
+        const fields = document.createElement("div");
+        fields.className = "fields";
+
+        const weightField = createField(
+            "Porcentaje",
+            evaluation.weight,
+            "%",
+            value => {
+                evaluations[index].weight = value;
+                calculate();
+            }
+        );
+
+        const gradeField = createField(
+            "Nota",
+            evaluation.grade,
+            "—",
+            value => {
+                evaluations[index].grade = value;
+                calculate();
+            }
+        );
+
+        fields.append(weightField, gradeField);
+        card.append(nameRow, fields);
+        container.appendChild(card);
+    });
+
+    calculate();
+}
+
+function createField(labelText, value, placeholder, onChange) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "field";
+
+    const label = document.createElement("label");
+    label.textContent = labelText;
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = labelText === "Nota" ? "0" : "0";
+    input.max = labelText === "Nota" ? "20" : "";
+    input.step = "any";
+    input.placeholder = placeholder;
+    input.value = value;
+
+    input.addEventListener("input", () => {
+        if (labelText === "Nota" && input.value !== "") {
+            const number = Number(input.value);
+
+            if (number < 0 || number > 20) {
+                input.setCustomValidity("La nota debe estar entre 0 y 20.");
+            } else {
+                input.setCustomValidity("");
+            }
+        }
+
+        onChange(input.value);
+    });
+
+    wrapper.append(label, input);
+    return wrapper;
+}
+
+function addEvaluation() {
+    evaluations.push({
+        name: "Evaluación " + (evaluations.length + 1),
+        weight: "",
+        grade: ""
+    });
+
+    render();
+}
+
+function calculate() {
+    const scoreElement = document.getElementById("score");
+
+    const filled = evaluations.filter(e =>
+        e.grade.trim() !== "" &&
+        e.weight.trim() !== "" &&
+        Number(e.weight) > 0 &&
+        Number(e.grade) >= 0 &&
+        Number(e.grade) <= 20 &&
+        Number.isFinite(Number(e.weight)) &&
+        Number.isFinite(Number(e.grade))
+    );
+
+    const invalid = evaluations.some(e =>
+        (e.grade.trim() !== "" &&
+        (!Number.isFinite(Number(e.grade)) ||
+        Number(e.grade) < 0 ||
+        Number(e.grade) > 20)) ||
+        (e.weight.trim() !== "" &&
+        (!Number.isFinite(Number(e.weight)) ||
+        Number(e.weight) < 0))
+    );
+
+    if (invalid || filled.length === 0) {
+        scoreElement.textContent = "";
+        return;
+    }
+
+    const totalWeight = filled.reduce(
+        (sum, e) => sum + Number(e.weight), 0
+    );
+
+    if (totalWeight <= 0) {
+        scoreElement.textContent = "";
+        return;
+    }
+
+    const weightedSum = filled.reduce(
+        (sum, e) => sum + Number(e.grade) * Number(e.weight), 0
+    );
+
+    const result = weightedSum / totalWeight;
+
+    scoreElement.textContent = result.toFixed(2);
+}
+
+render();
+</script>
+
+</body>
+</html>
